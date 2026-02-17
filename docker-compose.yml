@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./cache:/app/cache
+    environment:
+      - DEFAULT_LAT=39.8
+      - DEFAULT_LON=-98.6
+      - DEFAULT_ZOOM=5
+    restart: unless-stopped
