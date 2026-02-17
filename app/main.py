@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from app.routers import radar
 
 app = FastAPI(title="Weather Radar")
 
@@ -9,6 +10,9 @@ app = FastAPI(title="Weather Radar")
 async def index():
     return FileResponse("static/index.html")
 
+
+# API routers registered before static mount (mount catches all remaining routes)
+app.include_router(radar.router)
 
 # Static files mounted after API routers are added
 app.mount("/static", StaticFiles(directory="static"), name="static")
