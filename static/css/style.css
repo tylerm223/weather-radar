@@ -1,0 +1,435 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    background: #0a0a14;
+    color: #e0e0e0;
+    overflow: hidden;
+}
+
+/* ===== Map ===== */
+#map {
+    width: 100vw;
+    height: 100vh;
+}
+
+/* ===== Utility ===== */
+.hidden {
+    display: none !important;
+}
+
+/* ===== Animation Controls ===== */
+.controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: rgba(20, 20, 30, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1000;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.controls-row button {
+    background: #2a2a3e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.85em;
+    transition: background 0.15s ease;
+}
+
+.controls-row button:hover {
+    background: #3a3a52;
+}
+
+.controls-row button:active {
+    background: #4a4a62;
+}
+
+#speed-select {
+    background: #2a2a3e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 0.85em;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    transition: background 0.15s ease;
+}
+
+#speed-select:hover {
+    background: #3a3a52;
+}
+
+.frame-time {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* ===== Timeline Slider ===== */
+.timeline-row {
+    margin-top: 8px;
+}
+
+.timeline {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+}
+
+.timeline::-webkit-slider-runnable-track {
+    height: 6px;
+    background: #1e1e2e;
+    border-radius: 3px;
+}
+
+.timeline::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #4a9eff;
+    border: none;
+    margin-top: -4px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.timeline::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.timeline::-moz-range-track {
+    height: 6px;
+    background: #1e1e2e;
+    border-radius: 3px;
+    border: none;
+}
+
+.timeline::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #4a9eff;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===== Connection Status ===== */
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #888;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.status-dot.connected {
+    background: #00cc00;
+    box-shadow: 0 0 4px rgba(0, 204, 0, 0.5);
+}
+
+.status-dot.error {
+    background: #cc0000;
+    box-shadow: 0 0 4px rgba(204, 0, 0, 0.5);
+}
+
+.status-text {
+    color: #888;
+    font-size: 0.75em;
+}
+
+/* ===== Radar Legend ===== */
+.radar-legend {
+    position: fixed;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    background: rgba(20, 20, 30, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.legend-title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.85em;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 3px 0;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.legend-label {
+    color: #fff;
+    font-size: 0.8em;
+    white-space: nowrap;
+}
+
+/* ===== Weather Info Panel ===== */
+.weather-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 80px;
+    width: 300px;
+    background: rgba(20, 20, 30, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1000;
+    padding: 20px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.weather-panel:not(.hidden) {
+    transform: translateX(0);
+}
+
+.panel-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.5em;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+}
+
+.panel-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.weather-panel h3 {
+    color: #fff;
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 1.1em;
+}
+
+.weather-panel h4 {
+    color: #ccc;
+    margin: 16px 0 8px;
+    font-size: 0.95em;
+    font-weight: 600;
+}
+
+/* ===== Weather Grid ===== */
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.weather-stat {
+    text-align: center;
+}
+
+.stat-value {
+    color: #fff;
+    font-size: 1.4em;
+    font-weight: 700;
+    display: block;
+    line-height: 1.2;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 0.8em;
+    display: block;
+    margin-top: 2px;
+}
+
+/* ===== Forecast Chart ===== */
+.forecast-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 100px;
+    margin-top: 12px;
+    padding-top: 8px;
+}
+
+.forecast-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bar {
+    width: 100%;
+    background: #4a9eff;
+    border-radius: 3px 3px 0 0;
+    min-height: 2px;
+    transition: height 0.3s ease;
+}
+
+.bar-label {
+    color: #888;
+    font-size: 0.65em;
+    margin-top: 4px;
+    white-space: nowrap;
+}
+
+/* ===== Alert Banner ===== */
+.alert-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1001;
+    max-height: 40vh;
+    overflow-y: auto;
+}
+
+.alert-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: filter 0.15s ease;
+}
+
+.alert-item:hover {
+    filter: brightness(1.15);
+}
+
+.alert-item:last-child {
+    border-bottom: none;
+}
+
+.alert-item strong {
+    color: #fff;
+    font-size: 0.95em;
+}
+
+.alert-details {
+    color: #ddd;
+    font-size: 0.9em;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+/* ===== Alert Severity Colors ===== */
+.severity-extreme {
+    background: #8b0000;
+}
+
+.severity-severe {
+    background: #cc4400;
+}
+
+.severity-moderate {
+    background: #b8860b;
+}
+
+.severity-minor {
+    background: #2a5a2a;
+}
+
+/* ===== Scrollbar Styling ===== */
+.weather-panel::-webkit-scrollbar,
+.alert-banner::-webkit-scrollbar {
+    width: 6px;
+}
+
+.weather-panel::-webkit-scrollbar-track,
+.alert-banner::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.weather-panel::-webkit-scrollbar-thumb,
+.alert-banner::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+.weather-panel::-webkit-scrollbar-thumb:hover,
+.alert-banner::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== Leaflet Overrides (dark theme) ===== */
+.leaflet-control-zoom a {
+    background: rgba(20, 20, 30, 0.9) !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background: rgba(40, 40, 60, 0.95) !important;
+}
+
+.leaflet-control-attribution {
+    background: rgba(20, 20, 30, 0.7) !important;
+    color: #888 !important;
+    font-size: 0.65em !important;
+}
+
+.leaflet-control-attribution a {
+    color: #4a9eff !important;
+}

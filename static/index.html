@@ -1,2 +1,60 @@
 <!DOCTYPE html>
-<html><body><h1>Weather Radar</h1></body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Radar</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <!-- Alert Banner -->
+    <div id="alert-banner" class="alert-banner hidden"></div>
+
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- Radar Legend -->
+    <div id="radar-legend" class="radar-legend">
+        <div class="legend-title">Precipitation</div>
+        <div class="legend-scale"></div>
+    </div>
+
+    <!-- Weather Info Panel -->
+    <div id="weather-panel" class="weather-panel hidden">
+        <button id="weather-close" class="panel-close">&times;</button>
+        <h3>Weather Info</h3>
+        <div id="weather-current"></div>
+        <div id="weather-forecast"></div>
+    </div>
+
+    <!-- Animation Controls -->
+    <div id="controls" class="controls">
+        <div class="controls-row">
+            <button id="btn-prev" title="Previous frame">&#9664;&#9664;</button>
+            <button id="btn-play" title="Play/Pause">&#9654;</button>
+            <button id="btn-next" title="Next frame">&#9654;&#9654;</button>
+            <select id="speed-select" title="Playback speed">
+                <option value="1000">0.5x</option>
+                <option value="500" selected>1x</option>
+                <option value="250">2x</option>
+            </select>
+            <span id="frame-time" class="frame-time">--:--</span>
+        </div>
+        <div class="timeline-row">
+            <input type="range" id="timeline" class="timeline" min="0" max="0" value="0" />
+        </div>
+        <div id="connection-status" class="connection-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Connecting...</span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/js/map.js"></script>
+    <script src="/static/js/radar.js"></script>
+    <script src="/static/js/weather.js"></script>
+    <script src="/static/js/alerts.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
