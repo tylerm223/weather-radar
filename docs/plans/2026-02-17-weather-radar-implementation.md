@@ -134,7 +134,7 @@ if __name__ == "__main__":
 
 **Step 7: Verify the app starts**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && pip install -r requirements.txt && python -m app.main`
+Run: `cd <repo-root> && pip install -r requirements.txt && python -m app.main`
 Expected: Server starts on port 8080, `GET /` returns the placeholder HTML.
 Kill the server after verifying.
 
@@ -210,7 +210,7 @@ async def test_cleanup_old_files(cache):
 
 **Step 2: Run tests to verify they fail**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/test_cache.py -v`
+Run: `cd <repo-root> && python -m pytest tests/test_cache.py -v`
 Expected: ImportError — `app.cache` does not exist.
 
 **Step 3: Implement cache.py**
@@ -284,7 +284,7 @@ class FileCache:
 
 **Step 4: Run tests to verify they pass**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/test_cache.py -v`
+Run: `cd <repo-root> && python -m pytest tests/test_cache.py -v`
 Expected: All 5 tests PASS.
 
 **Step 5: Commit**
@@ -367,7 +367,7 @@ async def test_fetch_tile(service):
 
 **Step 2: Run tests to verify they fail**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/test_rainviewer.py -v`
+Run: `cd <repo-root> && python -m pytest tests/test_rainviewer.py -v`
 Expected: ImportError.
 
 **Step 3: Implement rainviewer.py**
@@ -410,7 +410,7 @@ class RainViewerService:
 
 **Step 4: Run tests to verify they pass**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/test_rainviewer.py -v`
+Run: `cd <repo-root> && python -m pytest tests/test_rainviewer.py -v`
 Expected: All 3 tests PASS.
 
 **Step 5: Commit**
@@ -479,7 +479,7 @@ async def test_get_tile():
 
 **Step 2: Run tests to verify they fail**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/test_radar_router.py -v`
+Run: `cd <repo-root> && python -m pytest tests/test_radar_router.py -v`
 Expected: ImportError.
 
 **Step 3: Implement radar.py router**
@@ -566,7 +566,7 @@ app.include_router(radar.router)
 
 **Step 5: Run tests to verify they pass**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/test_radar_router.py -v`
+Run: `cd <repo-root> && python -m pytest tests/test_radar_router.py -v`
 Expected: Both tests PASS.
 
 **Step 6: Commit**
@@ -628,7 +628,7 @@ async def test_get_weather(service):
 
 **Step 2: Run tests — expect failure**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/test_weather.py -v`
+Run: `cd <repo-root> && python -m pytest tests/test_weather.py -v`
 
 **Step 3: Implement openmeteo.py**
 
@@ -703,7 +703,7 @@ app.include_router(weather.router)
 
 **Step 6: Run tests**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/test_weather.py -v`
+Run: `cd <repo-root> && python -m pytest tests/test_weather.py -v`
 Expected: PASS.
 
 **Step 7: Commit**
@@ -767,7 +767,7 @@ async def test_get_alerts(service):
 
 **Step 2: Run tests — expect failure**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/test_alerts.py -v`
+Run: `cd <repo-root> && python -m pytest tests/test_alerts.py -v`
 
 **Step 3: Implement nws.py**
 
@@ -852,7 +852,7 @@ app.include_router(alerts.router)
 
 **Step 6: Run all tests**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/ -v`
+Run: `cd <repo-root> && python -m pytest tests/ -v`
 Expected: All tests PASS.
 
 **Step 7: Commit**
@@ -950,7 +950,7 @@ Full CSS should be ~200 lines covering: body/map reset, controls bar, timeline s
 
 **Step 3: Verify in browser**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m app.main`
+Run: `cd <repo-root> && python -m app.main`
 Open `http://localhost:8080` — should see a dark page with the control bar at the bottom (map won't render yet, but layout should be visible).
 
 **Step 4: Commit**
@@ -1495,7 +1495,7 @@ services:
 
 **Step 3: Build and run**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && docker compose up --build`
+Run: `cd <repo-root> && docker compose up --build`
 Expected: Container builds, app starts on port 8080, full radar + weather + alerts all work.
 
 **Step 4: Commit**
@@ -1511,7 +1511,7 @@ git commit -m "feat: Docker setup for single-command deployment"
 
 **Step 1: Run full test suite**
 
-Run: `cd C:\Users\tmthi\projects\weather-radar && python -m pytest tests/ -v`
+Run: `cd <repo-root> && python -m pytest tests/ -v`
 Expected: All tests pass.
 
 **Step 2: Manual end-to-end verification**
