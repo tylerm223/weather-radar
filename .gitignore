@@ -4,3 +4,6 @@ __pycache__/
 cache/
 .env
 *.egg-info/
+
+# Claude Code local session data
+.claude/
